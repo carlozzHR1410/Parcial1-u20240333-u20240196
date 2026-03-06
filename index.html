@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad de Oriente | Panel de Cursos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <span class="u-bold">U</span> Universidad <span class="de-oriente">de Oriente</span>
+        </div>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span><span></span><span></span>
+        </label>
+        <nav class="nav">
+            <a href="#" class="nav-link active" data-seccion="inicio"><i class="fas fa-home"></i> Inicio</a>
+            <a href="#" class="nav-link" data-seccion="cursos"><i class="fas fa-book"></i> Cursos</a>
+            <a href="#" class="nav-link" data-seccion="calendario"><i class="fas fa-calendar"></i> Calendario</a>
+            <a href="#" class="nav-link" data-seccion="contacto"><i class="fas fa-phone"></i> Contacto</a>
+        </nav>
+    </header>
+
+    <div class="page-grid">
+
+        <main class="main">
+
+            <!-- INICIO -->
+            <section id="inicio" class="seccion activa">
+                <h2><i class="fas fa-university"></i> Bienvenido al Portal</h2>
+                <div class="inicio-grid">
+                    <div class="card-info">
+                        <h3><i class="fas fa-bullseye"></i> Misión</h3>
+                        <p>Formar profesionales íntegros y competentes, comprometidos con el desarrollo sostenible de El Salvador y la región centroamericana.</p>
+                    </div>
+                    <div class="card-info">
+                        <h3><i class="fas fa-eye"></i> Visión</h3>
+                        <p>Ser la universidad líder del oriente del país, reconocida por su excelencia académica e innovación tecnológica.</p>
+                    </div>
+                    <div class="card-info">
+                        <h3><i class="fas fa-star"></i> Valores</h3>
+                        <ul class="valores-list">
+                            <li><i class="fas fa-check"></i> Excelencia académica</li>
+                            <li><i class="fas fa-check"></i> Innovación</li>
+                            <li><i class="fas fa-check"></i> Responsabilidad social</li>
+                            <li><i class="fas fa-check"></i> Ética profesional</li>
+                        </ul>
+                    </div>
+                    <div class="card-info">
+                        <h3><i class="fas fa-chart-bar"></i> En números</h3>
+                        <div class="stats">
+                            <div class="stat"><span>5,200+</span><p>Estudiantes</p></div>
+                            <div class="stat"><span>48</span><p>Carreras</p></div>
+                            <div class="stat"><span>1978</span><p>Fundación</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CURSOS -->
+            <section id="cursos" class="seccion">
+                <h2><i class="fas fa-book-open"></i> Cursos disponibles
+                    <span class="contador-badge" id="contador">0</span>
+                </h2>
+
+                <div id="lista-cursos" class="lista-cursos">
+                    <div class="tarjeta-curso">
+                        <div class="curso-header"><i class="fas fa-laptop-code"></i><h4>Programación Web</h4></div>
+                        <p><i class="fas fa-user"></i> Ing. Carlos Martínez</p>
+                        <p><i class="fas fa-clock"></i> 12 semanas</p>
+                        <button class="btn-eliminar" onclick="eliminarCurso(this)"><i class="fas fa-trash"></i> Eliminar</button>
+                    </div>
+                    <div class="tarjeta-curso">
+                        <div class="curso-header"><i class="fas fa-database"></i><h4>Base de Datos I</h4></div>
+                        <p><i class="fas fa-user"></i> Lic. Ana López</p>
+                        <p><i class="fas fa-clock"></i> 10 semanas</p>
+                        <button class="btn-eliminar" onclick="eliminarCurso(this)"><i class="fas fa-trash"></i> Eliminar</button>
+                    </div>
+                    <div class="tarjeta-curso">
+                        <div class="curso-header"><i class="fas fa-network-wired"></i><h4>Redes y Comunicaciones</h4></div>
+                        <p><i class="fas fa-user"></i> Ing. Roberto Silva</p>
+                        <p><i class="fas fa-clock"></i> 8 semanas</p>
+                        <button class="btn-eliminar" onclick="eliminarCurso(this)"><i class="fas fa-trash"></i> Eliminar</button>
+                    </div>
+                </div>
+
+                <div class="formulario-card">
+                    <h3><i class="fas fa-plus-circle"></i> Agregar nuevo curso</h3>
+                    <form id="form-curso" novalidate>
+                        <div class="campo">
+                            <label>Nombre del curso</label>
+                            <input type="text" id="inp-nombre" placeholder="Ej: Cálculo I">
+                            <span class="error" id="err-nombre"></span>
+                        </div>
+                        <div class="campo">
+                            <label>Docente</label>
+                            <input type="text" id="inp-docente" placeholder="Ej: Ing. Juan Pérez">
+                            <span class="error" id="err-docente"></span>
+                        </div>
+                        <div class="campo">
+                            <label>Duración</label>
+                            <input type="text" id="inp-duracion" placeholder="Ej: 8 semanas">
+                            <span class="error" id="err-duracion"></span>
+                        </div>
+                        <button type="submit" class="btn-agregar"><i class="fas fa-plus"></i> Agregar curso</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- CALENDARIO -->
+            <section id="calendario" class="seccion">
+                <h2><i class="fas fa-calendar-alt"></i> Calendario Académico 2026</h2>
+                <div class="calendario-grid">
+                    <div class="cal-card"><h4><i class="fas fa-play-circle"></i> Inicio de clases</h4><p>Ciclo I: <strong>16 feb 2026</strong></p><p>Ciclo II: <strong>18 ago 2026</strong></p></div>
+                    <div class="cal-card"><h4><i class="fas fa-stop-circle"></i> Fin de clases</h4><p>Ciclo I: <strong>20 jun 2026</strong></p><p>Ciclo II: <strong>5 dic 2026</strong></p></div>
+                    <div class="cal-card"><h4><i class="fas fa-pencil-alt"></i> Exámenes</h4><p>Parciales: <strong>Semanas 7 y 14</strong></p><p>Finales: <strong>21–30 jun</strong></p></div>
+                    <div class="cal-card"><h4><i class="fas fa-umbrella-beach"></i> Vacaciones</h4><p>Semana Santa: <strong>1–7 abr</strong></p><p>Agostinas: <strong>3–7 ago</strong></p></div>
+                    <div class="cal-card"><h4><i class="fas fa-flag"></i> Días festivos</h4><p>1 mayo — Día del Trabajo</p><p>15 sep — Independencia</p><p>2 nov — Día de Difuntos</p></div>
+                    <div class="cal-card"><h4><i class="fas fa-graduation-cap"></i> Graduaciones</h4><p>Ciclo I: <strong>Julio 2026</strong></p><p>Ciclo II: <strong>Enero 2027</strong></p></div>
+                </div>
+            </section>
+
+            <!-- CONTACTO -->
+            <section id="contacto" class="seccion">
+                <h2><i class="fas fa-address-book"></i> Contacto</h2>
+                <div class="contacto-grid">
+                    <div class="contacto-card"><h4><i class="fas fa-phone"></i> Teléfonos</h4><p>Central: <strong>2661-1234</strong></p><p>Admisiones: <strong>2661-5678</strong></p></div>
+                    <div class="contacto-card"><h4><i class="fas fa-envelope"></i> Correos</h4><p>info@univo.edu.sv</p><p>admisiones@univo.edu.sv</p></div>
+                    <div class="contacto-card"><h4><i class="fas fa-map-marker-alt"></i> Dirección</h4><p>Blvd. Universitario, Col. El Roble</p><p>San Miguel, El Salvador</p></div>
+                    <div class="contacto-card"><h4><i class="fas fa-clock"></i> Horarios</h4><p>Lun–Vie: <strong>7:00–17:00</strong></p><p>Sábado: <strong>7:00–12:00</strong></p></div>
+                    <div class="contacto-card"><h4><i class="fas fa-share-alt"></i> Redes sociales</h4>
+                        <p><i class="fab fa-facebook"></i> /UnivoOficial</p>
+                        <p><i class="fab fa-instagram"></i> @univo_sv</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ASIDE -->
+        <aside class="aside">
+            <div class="aside-card">
+                <h4><i class="fas fa-calendar-check"></i> Próximas fechas</h4>
+                <ul class="aside-list">
+                    <li><span class="fecha-tag">16 Feb</span> Inicio ciclo I</li>
+                    <li><span class="fecha-tag">1 Abr</span> Semana Santa</li>
+                    <li><span class="fecha-tag">20 Jun</span> Fin ciclo I</li>
+                    <li><span class="fecha-tag">18 Ago</span> Inicio ciclo II</li>
+                </ul>
+            </div>
+            <div class="aside-card">
+                <h4><i class="fas fa-phone-alt"></i> Contacto rápido</h4>
+                <ul class="aside-list">
+                    <li><i class="fas fa-phone"></i> 2661-1234</li>
+                    <li><i class="fas fa-envelope"></i> info@univo.edu.sv</li>
+                    <li><i class="fas fa-map-marker-alt"></i> San Miguel, SV</li>
+                </ul>
+            </div>
+            <div class="aside-card">
+                <h4><i class="fas fa-clock"></i> Horarios de atención</h4>
+                <ul class="aside-list">
+                    <li>Lun–Vie: 7:00–17:00</li>
+                    <li>Sábado: 7:00–12:00</li>
+                    <li>Domingo: Cerrado</li>
+                </ul>
+            </div>
+            <div class="aside-card clima">
+                <h4><i class="fas fa-map-marker-alt"></i> San Miguel</h4>
+                <div class="temp"><i class="fas fa-sun"></i> 32°C</div>
+                <p>Soleado</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Universidad de Oriente</h4>
+                <p>Formando profesionales con excelencia desde 1978</p>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-x-twitter"></i>
+                    <i class="fas fa-link"></i>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Blvd. Universitario, San Miguel</p>
+                <p><i class="fas fa-phone"></i> 2661-1234</p>
+                <p><i class="fas fa-envelope"></i> info@univo.edu.sv</p>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces útiles</h4>
+                <ul>
+                    <li>Preguntas frecuentes</li>
+                    <li>Políticas de privacidad</li>
+                    <li>Trabaja con nosotros</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Universidad de Oriente — <em>Studium est via veritatis</em></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
