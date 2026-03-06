@@ -1,215 +1,295 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universidad de Oriente | Panel de Cursos</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universidad de Oriente – Panel de Cursos</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Iconos gratuitos de Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
 <body>
 
-    <header class="header">
-        <div class="logo">
-            <span class="u-bold">U</span> Universidad <span class="de-oriente">de Oriente</span>
-        </div>
-        <input type="checkbox" id="menu-toggle" class="menu-toggle">
-        <label for="menu-toggle" class="hamburger">
-            <span></span><span></span><span></span>
-        </label>
-        <nav class="nav">
-            <a href="#" class="nav-link active" data-seccion="inicio"><i class="fas fa-home"></i> Inicio</a>
-            <a href="#" class="nav-link" data-seccion="cursos"><i class="fas fa-book"></i> Cursos</a>
-            <a href="#" class="nav-link" data-seccion="calendario"><i class="fas fa-calendar"></i> Calendario</a>
-            <a href="#" class="nav-link" data-seccion="contacto"><i class="fas fa-phone"></i> Contacto</a>
-        </nav>
-    </header>
-
-    <div class="page-grid">
-
-        <main class="main">
-
-            <!-- INICIO -->
-            <section id="inicio" class="seccion activa">
-                <h2><i class="fas fa-university"></i> Bienvenido al Portal</h2>
-                <div class="inicio-grid">
-                    <div class="card-info">
-                        <h3><i class="fas fa-bullseye"></i> Misión</h3>
-                        <p>Formar profesionales íntegros y competentes, comprometidos con el desarrollo sostenible de El Salvador y la región centroamericana.</p>
-                    </div>
-                    <div class="card-info">
-                        <h3><i class="fas fa-eye"></i> Visión</h3>
-                        <p>Ser la universidad líder del oriente del país, reconocida por su excelencia académica e innovación tecnológica.</p>
-                    </div>
-                    <div class="card-info">
-                        <h3><i class="fas fa-star"></i> Valores</h3>
-                        <ul class="valores-list">
-                            <li><i class="fas fa-check"></i> Excelencia académica</li>
-                            <li><i class="fas fa-check"></i> Innovación</li>
-                            <li><i class="fas fa-check"></i> Responsabilidad social</li>
-                            <li><i class="fas fa-check"></i> Ética profesional</li>
-                        </ul>
-                    </div>
-                    <div class="card-info">
-                        <h3><i class="fas fa-chart-bar"></i> En números</h3>
-                        <div class="stats">
-                            <div class="stat"><span>5,200+</span><p>Estudiantes</p></div>
-                            <div class="stat"><span>48</span><p>Carreras</p></div>
-                            <div class="stat"><span>1978</span><p>Fundación</p></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- CURSOS -->
-            <section id="cursos" class="seccion">
-                <h2><i class="fas fa-book-open"></i> Cursos disponibles
-                    <span class="contador-badge" id="contador">0</span>
-                </h2>
-
-                <div id="lista-cursos" class="lista-cursos">
-                    <div class="tarjeta-curso">
-                        <div class="curso-header"><i class="fas fa-laptop-code"></i><h4>Programación Web</h4></div>
-                        <p><i class="fas fa-user"></i> Ing. Carlos Martínez</p>
-                        <p><i class="fas fa-clock"></i> 12 semanas</p>
-                        <button class="btn-eliminar" onclick="eliminarCurso(this)"><i class="fas fa-trash"></i> Eliminar</button>
-                    </div>
-                    <div class="tarjeta-curso">
-                        <div class="curso-header"><i class="fas fa-database"></i><h4>Base de Datos I</h4></div>
-                        <p><i class="fas fa-user"></i> Lic. Ana López</p>
-                        <p><i class="fas fa-clock"></i> 10 semanas</p>
-                        <button class="btn-eliminar" onclick="eliminarCurso(this)"><i class="fas fa-trash"></i> Eliminar</button>
-                    </div>
-                    <div class="tarjeta-curso">
-                        <div class="curso-header"><i class="fas fa-network-wired"></i><h4>Redes y Comunicaciones</h4></div>
-                        <p><i class="fas fa-user"></i> Ing. Roberto Silva</p>
-                        <p><i class="fas fa-clock"></i> 8 semanas</p>
-                        <button class="btn-eliminar" onclick="eliminarCurso(this)"><i class="fas fa-trash"></i> Eliminar</button>
-                    </div>
-                </div>
-
-                <div class="formulario-card">
-                    <h3><i class="fas fa-plus-circle"></i> Agregar nuevo curso</h3>
-                    <form id="form-curso" novalidate>
-                        <div class="campo">
-                            <label>Nombre del curso</label>
-                            <input type="text" id="inp-nombre" placeholder="Ej: Cálculo I">
-                            <span class="error" id="err-nombre"></span>
-                        </div>
-                        <div class="campo">
-                            <label>Docente</label>
-                            <input type="text" id="inp-docente" placeholder="Ej: Ing. Juan Pérez">
-                            <span class="error" id="err-docente"></span>
-                        </div>
-                        <div class="campo">
-                            <label>Duración</label>
-                            <input type="text" id="inp-duracion" placeholder="Ej: 8 semanas">
-                            <span class="error" id="err-duracion"></span>
-                        </div>
-                        <button type="submit" class="btn-agregar"><i class="fas fa-plus"></i> Agregar curso</button>
-                    </form>
-                </div>
-            </section>
-
-            <!-- CALENDARIO -->
-            <section id="calendario" class="seccion">
-                <h2><i class="fas fa-calendar-alt"></i> Calendario Académico 2026</h2>
-                <div class="calendario-grid">
-                    <div class="cal-card"><h4><i class="fas fa-play-circle"></i> Inicio de clases</h4><p>Ciclo I: <strong>16 feb 2026</strong></p><p>Ciclo II: <strong>18 ago 2026</strong></p></div>
-                    <div class="cal-card"><h4><i class="fas fa-stop-circle"></i> Fin de clases</h4><p>Ciclo I: <strong>20 jun 2026</strong></p><p>Ciclo II: <strong>5 dic 2026</strong></p></div>
-                    <div class="cal-card"><h4><i class="fas fa-pencil-alt"></i> Exámenes</h4><p>Parciales: <strong>Semanas 7 y 14</strong></p><p>Finales: <strong>21–30 jun</strong></p></div>
-                    <div class="cal-card"><h4><i class="fas fa-umbrella-beach"></i> Vacaciones</h4><p>Semana Santa: <strong>1–7 abr</strong></p><p>Agostinas: <strong>3–7 ago</strong></p></div>
-                    <div class="cal-card"><h4><i class="fas fa-flag"></i> Días festivos</h4><p>1 mayo — Día del Trabajo</p><p>15 sep — Independencia</p><p>2 nov — Día de Difuntos</p></div>
-                    <div class="cal-card"><h4><i class="fas fa-graduation-cap"></i> Graduaciones</h4><p>Ciclo I: <strong>Julio 2026</strong></p><p>Ciclo II: <strong>Enero 2027</strong></p></div>
-                </div>
-            </section>
-
-            <!-- CONTACTO -->
-            <section id="contacto" class="seccion">
-                <h2><i class="fas fa-address-book"></i> Contacto</h2>
-                <div class="contacto-grid">
-                    <div class="contacto-card"><h4><i class="fas fa-phone"></i> Teléfonos</h4><p>Central: <strong>2661-1234</strong></p><p>Admisiones: <strong>2661-5678</strong></p></div>
-                    <div class="contacto-card"><h4><i class="fas fa-envelope"></i> Correos</h4><p>info@univo.edu.sv</p><p>admisiones@univo.edu.sv</p></div>
-                    <div class="contacto-card"><h4><i class="fas fa-map-marker-alt"></i> Dirección</h4><p>Blvd. Universitario, Col. El Roble</p><p>San Miguel, El Salvador</p></div>
-                    <div class="contacto-card"><h4><i class="fas fa-clock"></i> Horarios</h4><p>Lun–Vie: <strong>7:00–17:00</strong></p><p>Sábado: <strong>7:00–12:00</strong></p></div>
-                    <div class="contacto-card"><h4><i class="fas fa-share-alt"></i> Redes sociales</h4>
-                        <p><i class="fab fa-facebook"></i> /UnivoOficial</p>
-                        <p><i class="fab fa-instagram"></i> @univo_sv</p>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-
-        <!-- ASIDE -->
-        <aside class="aside">
-            <div class="aside-card">
-                <h4><i class="fas fa-calendar-check"></i> Próximas fechas</h4>
-                <ul class="aside-list">
-                    <li><span class="fecha-tag">16 Feb</span> Inicio ciclo I</li>
-                    <li><span class="fecha-tag">1 Abr</span> Semana Santa</li>
-                    <li><span class="fecha-tag">20 Jun</span> Fin ciclo I</li>
-                    <li><span class="fecha-tag">18 Ago</span> Inicio ciclo II</li>
-                </ul>
-            </div>
-            <div class="aside-card">
-                <h4><i class="fas fa-phone-alt"></i> Contacto rápido</h4>
-                <ul class="aside-list">
-                    <li><i class="fas fa-phone"></i> 2661-1234</li>
-                    <li><i class="fas fa-envelope"></i> info@univo.edu.sv</li>
-                    <li><i class="fas fa-map-marker-alt"></i> San Miguel, SV</li>
-                </ul>
-            </div>
-            <div class="aside-card">
-                <h4><i class="fas fa-clock"></i> Horarios de atención</h4>
-                <ul class="aside-list">
-                    <li>Lun–Vie: 7:00–17:00</li>
-                    <li>Sábado: 7:00–12:00</li>
-                    <li>Domingo: Cerrado</li>
-                </ul>
-            </div>
-            <div class="aside-card clima">
-                <h4><i class="fas fa-map-marker-alt"></i> San Miguel</h4>
-                <div class="temp"><i class="fas fa-sun"></i> 32°C</div>
-                <p>Soleado</p>
-            </div>
-        </aside>
-
+  <!-- ========== HEADER ========== -->
+  <header>
+    <div class="header-logo">
+      <i class="fa-solid fa-graduation-cap"></i>
     </div>
+    <div class="header-texto">
+      <h1>Universidad de Oriente</h1>
+      <p>Excelencia · Innovación · Responsabilidad</p>
+    </div>
+  </header>
 
-    <footer class="footer">
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h4>Universidad de Oriente</h4>
-                <p>Formando profesionales con excelencia desde 1978</p>
-                <div class="social-icons">
-                    <i class="fab fa-facebook"></i>
-                    <i class="fab fa-instagram"></i>
-                    <i class="fab fa-x-twitter"></i>
-                    <i class="fas fa-link"></i>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Contacto</h4>
-                <p><i class="fas fa-map-marker-alt"></i> Blvd. Universitario, San Miguel</p>
-                <p><i class="fas fa-phone"></i> 2661-1234</p>
-                <p><i class="fas fa-envelope"></i> info@univo.edu.sv</p>
-            </div>
-            <div class="footer-col">
-                <h4>Enlaces útiles</h4>
-                <ul>
-                    <li>Preguntas frecuentes</li>
-                    <li>Políticas de privacidad</li>
-                    <li>Trabaja con nosotros</li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Universidad de Oriente — <em>Studium est via veritatis</em></p>
-        </div>
-    </footer>
+  <!-- ========== NAVEGACIÓN ========== -->
+  <!-- Cada enlace llama a la función mostrarSeccion() en script.js -->
+  <nav>
+    <a href="#" class="nav-link activo" onclick="mostrarSeccion('inicio')">
+      <i class="fa-solid fa-house"></i> Inicio
+    </a>
+    <a href="#" class="nav-link" onclick="mostrarSeccion('cursos')">
+      <i class="fa-solid fa-book"></i> Cursos
+    </a>
+    <a href="#" class="nav-link" onclick="mostrarSeccion('calendario')">
+      <i class="fa-solid fa-calendar-days"></i> Calendario
+    </a>
+    <a href="#" class="nav-link" onclick="mostrarSeccion('contacto')">
+      <i class="fa-solid fa-envelope"></i> Contacto
+    </a>
+  </nav>
 
-    <script src="js/script.js"></script>
+  <!-- ========== CONTENIDO PRINCIPAL ========== -->
+  <!-- Grid: main ocupa 2fr, aside ocupa 1fr -->
+  <div class="contenedor-principal">
+
+    <main>
+
+      <!-- ===== SECCIÓN: INICIO ===== -->
+      <section id="inicio" class="seccion">
+        <h2><i class="fa-solid fa-university"></i> Bienvenido a la UDO</h2>
+
+        <!-- Misión, Visión y Valores en cards simples -->
+        <div class="inicio-grid">
+          <div class="inicio-card">
+            <h3><i class="fa-solid fa-bullseye"></i> Misión</h3>
+            <p>Formar profesionales íntegros y competentes que contribuyan al desarrollo
+               sostenible del país, con enfoque humanista y científico.</p>
+          </div>
+          <div class="inicio-card">
+            <h3><i class="fa-solid fa-eye"></i> Visión</h3>
+            <p>Ser reconocida como la universidad líder del oriente venezolano,
+               referente de calidad académica e investigación a nivel nacional.</p>
+          </div>
+          <div class="inicio-card">
+            <h3><i class="fa-solid fa-star"></i> Valores</h3>
+            <ul>
+              <li>✔ Excelencia académica</li>
+              <li>✔ Innovación continua</li>
+              <li>✔ Responsabilidad social</li>
+              <li>✔ Respeto e inclusión</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Estadísticas rápidas de la universidad -->
+        <div class="estadisticas">
+          <div class="stat">
+            <span class="stat-num">+12,000</span>
+            <span class="stat-label">Estudiantes</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">+800</span>
+            <span class="stat-label">Docentes</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">6</span>
+            <span class="stat-label">Núcleos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">50+</span>
+            <span class="stat-label">Años de historia</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECCIÓN: CURSOS ===== -->
+      <section id="cursos" class="seccion oculto">
+
+        <!-- Contador de cursos — se actualiza con JS -->
+        <div class="contador-bar">
+          <h2><i class="fa-solid fa-book-open"></i> Cursos disponibles</h2>
+          <span id="contador" class="badge">0 cursos</span>
+        </div>
+
+        <!-- Aquí se insertan las tarjetas de curso con JS -->
+        <div id="lista-cursos" class="lista-cursos"></div>
+
+        <!-- ===== FORMULARIO PARA AGREGAR CURSOS ===== -->
+        <div class="formulario-wrapper">
+          <h3><i class="fa-solid fa-plus-circle"></i> Agregar nuevo curso</h3>
+
+          <div class="form-grupo">
+            <label for="nombre-curso">Nombre del curso</label>
+            <input type="text" id="nombre-curso" placeholder="Ej: Cálculo I" minlength="3" />
+            <!-- Mensaje de error vacío, se rellena con JS -->
+            <span class="error" id="err-nombre"></span>
+          </div>
+
+          <div class="form-grupo">
+            <label for="docente">Docente</label>
+            <input type="text" id="docente" placeholder="Ej: Prof. García" minlength="5" />
+            <span class="error" id="err-docente"></span>
+          </div>
+
+          <div class="form-grupo">
+            <label for="duracion">Duración</label>
+            <input type="text" id="duracion" placeholder="Ej: 16 semanas" />
+            <span class="error" id="err-duracion"></span>
+          </div>
+
+          <button id="btn-agregar" onclick="agregarCurso()">
+            <i class="fa-solid fa-plus"></i> Agregar curso
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== SECCIÓN: CALENDARIO ===== -->
+      <section id="calendario" class="seccion oculto">
+        <h2><i class="fa-solid fa-calendar-days"></i> Calendario Académico 2025</h2>
+
+        <div class="calendario-grid">
+          <div class="cal-item">
+            <i class="fa-solid fa-flag"></i>
+            <div>
+              <strong>Inicio de clases</strong>
+              <p>13 de enero, 2025</p>
+            </div>
+          </div>
+          <div class="cal-item">
+            <i class="fa-solid fa-file-pen"></i>
+            <div>
+              <strong>1er período de exámenes</strong>
+              <p>10 – 14 de marzo, 2025</p>
+            </div>
+          </div>
+          <div class="cal-item">
+            <i class="fa-solid fa-umbrella-beach"></i>
+            <div>
+              <strong>Vacaciones de Semana Santa</strong>
+              <p>14 – 18 de abril, 2025</p>
+            </div>
+          </div>
+          <div class="cal-item">
+            <i class="fa-solid fa-file-pen"></i>
+            <div>
+              <strong>2do período de exámenes</strong>
+              <p>19 – 23 de mayo, 2025</p>
+            </div>
+          </div>
+          <div class="cal-item">
+            <i class="fa-solid fa-calendar-xmark"></i>
+            <div>
+              <strong>Día festivo – Independencia</strong>
+              <p>5 de julio, 2025</p>
+            </div>
+          </div>
+          <div class="cal-item">
+            <i class="fa-solid fa-door-closed"></i>
+            <div>
+              <strong>Fin de clases</strong>
+              <p>25 de julio, 2025</p>
+            </div>
+          </div>
+          <div class="cal-item">
+            <i class="fa-solid fa-sun"></i>
+            <div>
+              <strong>Vacaciones de verano</strong>
+              <p>28 de julio – 8 de agosto, 2025</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SECCIÓN: CONTACTO ===== -->
+      <section id="contacto" class="seccion oculto">
+        <h2><i class="fa-solid fa-address-book"></i> Contacto</h2>
+
+        <div class="contacto-grid">
+          <div class="contacto-card">
+            <i class="fa-solid fa-phone"></i>
+            <h4>Teléfonos</h4>
+            <p>+58 (281) 542-3100</p>
+            <p>+58 (281) 542-3150</p>
+          </div>
+          <div class="contacto-card">
+            <i class="fa-solid fa-envelope"></i>
+            <h4>Correos</h4>
+            <p>info@udo.edu.ve</p>
+            <p>registro@udo.edu.ve</p>
+          </div>
+          <div class="contacto-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <h4>Dirección</h4>
+            <p>Av. Universidad, Núcleo Anzoátegui</p>
+            <p>Barcelona, Venezuela</p>
+          </div>
+          <div class="contacto-card">
+            <i class="fa-solid fa-clock"></i>
+            <h4>Horarios de atención</h4>
+            <p>Lun – Vie: 7:00 am – 5:00 pm</p>
+            <p>Sáb: 8:00 am – 12:00 pm</p>
+          </div>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="redes">
+          <p>Síguenos:</p>
+          <a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a>
+          <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i> Twitter / X</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========== ASIDE – Info académica con Flexbox ========== -->
+    <aside>
+      <h3><i class="fa-solid fa-circle-info"></i> Info académica</h3>
+
+      <div class="aside-item">
+        <i class="fa-solid fa-calendar-check"></i>
+        <div>
+          <strong>Próximo examen</strong>
+          <p>10 de marzo, 2025</p>
+        </div>
+      </div>
+
+      <div class="aside-item">
+        <i class="fa-solid fa-phone"></i>
+        <div>
+          <strong>Secretaría</strong>
+          <p>+58 (281) 542-3100</p>
+        </div>
+      </div>
+
+      <div class="aside-item">
+        <i class="fa-solid fa-envelope"></i>
+        <div>
+          <strong>Correo</strong>
+          <p>info@udo.edu.ve</p>
+        </div>
+      </div>
+
+      <div class="aside-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          <strong>Ubicación</strong>
+          <p>Barcelona, Anzoátegui</p>
+        </div>
+      </div>
+
+      <div class="aside-item">
+        <i class="fa-solid fa-clock"></i>
+        <div>
+          <strong>Horario</strong>
+          <p>Lun–Vie: 7am – 5pm</p>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- fin .contenedor-principal -->
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>© 2025 Universidad de Oriente – Todos los derechos reservados  Diego Armando Molina Fernández u20240196 y Carlos Manuel Hernandez Rodriguez u20240333</p>
+    <div class="footer-redes">
+      <a href="#"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
+
 </html>

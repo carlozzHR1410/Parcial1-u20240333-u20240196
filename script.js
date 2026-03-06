@@ -1,95 +1,158 @@
-// ---- NAVEGACION ENTRE SECCIONES ----
-const navLinks = document.querySelectorAll('.nav-link');
-const secciones = document.querySelectorAll('.seccion');
+// ============================================================
+// script.js — Lógica del Panel de Cursos UDO
+// ============================================================
 
-navLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
-        e.preventDefault();
+// ── Cursos de ejemplo que cargamos al inicio ──
+// Son datos hardcodeados para que la página no aparezca vacía
+const cursosIniciales = [
+  { nombre: "Cálculo I",          docente: "Prof. Rodríguez",  duracion: "16 semanas" },
+  { nombre: "Programación Web",   docente: "Prof. Martínez",   duracion: "12 semanas" },
+  { nombre: "Física II",          docente: "Prof. Sanchez",    duracion: "16 semanas" },
+  { nombre: "Base de Datos",      docente: "Prof. Herrera",    duracion: "10 semanas" },
+];
 
-        // quitar clase activa de todos
-        navLinks.forEach(l => l.classList.remove('active'));
-        secciones.forEach(s => s.classList.remove('activa'));
+// ── Referencias a los elementos del DOM ──
+// Los buscamos una sola vez para no repetir querySelector
+const listaCursos = document.getElementById("lista-cursos");
+const contadorEl  = document.getElementById("contador");
 
-        // activar la sección clickeada
-        this.classList.add('active');
-        const id = this.getAttribute('data-seccion');
-        document.getElementById(id).classList.add('activa');
+// ── Al cargar la página, insertamos los cursos iniciales ──
+window.onload = function () {
+  cursosIniciales.forEach(function (c) {
+    crearTarjeta(c.nombre, c.docente, c.duracion);
+  });
+};
 
-        // cerrar menu hamburguesa si estaba abierto
-        document.getElementById('menu-toggle').checked = false;
-    });
-});
+// ============================================================
+// FUNCIÓN: mostrarSeccion(id)
+// Muestra la sección que el usuario clickeó y oculta las demás
+// Se llama desde los onclick del nav en el HTML
+// ============================================================
+function mostrarSeccion(id) {
+  // Tomamos todas las secciones y las ocultamos
+  var secciones = document.querySelectorAll(".seccion");
+  secciones.forEach(function (s) {
+    s.classList.add("oculto");
+  });
 
-// ---- CONTADOR DE CURSOS ----
+  // Mostramos solo la que nos pidieron
+  document.getElementById(id).classList.remove("oculto");
+
+  // Actualizamos el enlace activo en el nav
+  var links = document.querySelectorAll(".nav-link");
+  links.forEach(function (link) {
+    link.classList.remove("activo");
+  });
+
+  // El enlace cuyo onclick contiene el id recibe la clase activo
+  links.forEach(function (link) {
+    if (link.getAttribute("onclick").includes(id)) {
+      link.classList.add("activo");
+    }
+  });
+}
+
+// ============================================================
+// FUNCIÓN: actualizarContador()
+// Cuenta cuántas tarjetas hay y actualiza el badge
+// ============================================================
 function actualizarContador() {
-    const total = document.querySelectorAll('.tarjeta-curso').length;
-    document.getElementById('contador').textContent = total;
+  var total = listaCursos.querySelectorAll(".tarjeta").length;
+  contadorEl.textContent = total + " curso" + (total !== 1 ? "s" : "");
 }
 
-// contar los que ya existen al cargar la página
-actualizarContador();
+// ============================================================
+// FUNCIÓN: crearTarjeta(nombre, docente, duracion)
+// Construye una tarjeta con createElement y la agrega a la lista
+// ============================================================
+function crearTarjeta(nombre, docente, duracion) {
 
-// ---- ELIMINAR CURSO ----
-function eliminarCurso(btn) {
-    if (confirm('¿Eliminar este curso?')) {
-        btn.closest('.tarjeta-curso').remove();
-        actualizarContador();
-    }
+  // Creamos el contenedor principal de la tarjeta
+  var tarjeta = document.createElement("div");
+  tarjeta.classList.add("tarjeta");
+
+  // Título del curso
+  var titulo = document.createElement("h4");
+  titulo.textContent = nombre;
+
+  // Datos del docente
+  var pDocente = document.createElement("p");
+  pDocente.innerHTML = '<i class="fa-solid fa-chalkboard-user"></i> ' + docente;
+
+  // Duración del curso
+  var pDuracion = document.createElement("p");
+  pDuracion.innerHTML = '<i class="fa-solid fa-clock"></i> ' + duracion;
+
+  // Botón de eliminar
+  var btnEliminar = document.createElement("button");
+  btnEliminar.classList.add("btn-eliminar");
+  btnEliminar.innerHTML = '<i class="fa-solid fa-trash"></i> Eliminar';
+
+  // Al hacer clic en eliminar, borramos la tarjeta y actualizamos el contador
+  btnEliminar.addEventListener("click", function () {
+    tarjeta.remove();         // remove() elimina el nodo del DOM
+    actualizarContador();     // actualizamos el número
+  });
+
+  // Ensamblamos la tarjeta: appendchild agrega cada elemento adentro
+  tarjeta.appendChild(titulo);
+  tarjeta.appendChild(pDocente);
+  tarjeta.appendChild(pDuracion);
+  tarjeta.appendChild(btnEliminar);
+
+  // Finalmente la pegamos en la lista de cursos
+  listaCursos.appendChild(tarjeta);
+
+  // Cada vez que creamos una tarjeta, actualizamos el contador
+  actualizarContador();
 }
 
-// ---- AGREGAR CURSO ----
-document.getElementById('form-curso').addEventListener('submit', function(e) {
-    e.preventDefault();
+// ============================================================
+// FUNCIÓN: agregarCurso()
+// Valida el formulario y llama a crearTarjeta si todo está bien
+// Se llama desde el onclick del botón en el HTML
+// ============================================================
+function agregarCurso() {
 
-    const nombre   = document.getElementById('inp-nombre');
-    const docente  = document.getElementById('inp-docente');
-    const duracion = document.getElementById('inp-duracion');
+  // Leemos los valores de los campos
+  var nombre   = document.getElementById("nombre-curso").value.trim();
+  var docente  = document.getElementById("docente").value.trim();
+  var duracion = document.getElementById("duracion").value.trim();
 
-    // limpiar errores anteriores
-    document.getElementById('err-nombre').textContent   = '';
-    document.getElementById('err-docente').textContent  = '';
-    document.getElementById('err-duracion').textContent = '';
+  // Limpiamos mensajes de error anteriores
+  document.getElementById("err-nombre").textContent  = "";
+  document.getElementById("err-docente").textContent = "";
+  document.getElementById("err-duracion").textContent = "";
 
-    // validaciones
-    let valido = true;
+  // Flag para saber si todo salió bien
+  var valido = true;
 
-    if (nombre.value.trim().length < 3) {
-        document.getElementById('err-nombre').textContent = 'El nombre debe tener al menos 3 caracteres.';
-        valido = false;
-    }
-    if (docente.value.trim().length < 5) {
-        document.getElementById('err-docente').textContent = 'El docente debe tener al menos 5 caracteres.';
-        valido = false;
-    }
-    if (duracion.value.trim() === '') {
-        document.getElementById('err-duracion').textContent = 'La duración es obligatoria.';
-        valido = false;
-    }
+  // Validación del nombre (obligatorio y mínimo 3 caracteres)
+  if (nombre.length < 3) {
+    document.getElementById("err-nombre").textContent = "⚠ El nombre debe tener al menos 3 caracteres.";
+    valido = false;
+  }
 
-    if (!valido) return;
+  // Validación del docente (obligatorio y mínimo 5 caracteres)
+  if (docente.length < 5) {
+    document.getElementById("err-docente").textContent = "⚠ El nombre del docente debe tener al menos 5 caracteres.";
+    valido = false;
+  }
 
-    // crear tarjeta con createElement
-    const tarjeta = document.createElement('div');
-    tarjeta.classList.add('tarjeta-curso');
+  // Validación de duración (no puede estar vacío)
+  if (duracion === "") {
+    document.getElementById("err-duracion").textContent = "⚠ La duración es obligatoria.";
+    valido = false;
+  }
 
-    tarjeta.innerHTML = `
-        <div class="curso-header">
-            <i class="fas fa-book"></i>
-            <h4>${nombre.value.trim()}</h4>
-        </div>
-        <p><i class="fas fa-user"></i> ${docente.value.trim()}</p>
-        <p><i class="fas fa-clock"></i> ${duracion.value.trim()}</p>
-        <button class="btn-eliminar" onclick="eliminarCurso(this)">
-            <i class="fas fa-trash"></i> Eliminar
-        </button>
-    `;
+  // Si alguna validación falló, no seguimos
+  if (!valido) return;
 
-    // agregar la tarjeta al contenedor
-    document.getElementById('lista-cursos').appendChild(tarjeta);
+  // Todo correcto: creamos la tarjeta
+  crearTarjeta(nombre, docente, duracion);
 
-    // actualizar contador
-    actualizarContador();
-
-    // limpiar formulario
-    this.reset();
-});
+  // Limpiamos el formulario para el próximo uso
+  document.getElementById("nombre-curso").value = "";
+  document.getElementById("docente").value      = "";
+  document.getElementById("duracion").value     = "";
+}
